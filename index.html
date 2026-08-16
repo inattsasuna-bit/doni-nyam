@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doni Nyam Nyam - Kudus</title>
+<meta name="description" content="Doni Nyam Nyam: Jajanan lezat samping Masjid Al-Hikmah, Gebog Kudus. Doni Coklat, Matcha, Stroberi tersedia!">
+<style>
+ :root{
+ --biru-utama:#2563EB; --biru-terang:#EFF6FF; --biru-gelap:#1D4ED8;
+ --putih:#FFFFFF; --hitam:#1E293B; --abu-tua:#64748B; --abu-muda:#F8FAFC; --garis:#E2E8F0;
+ }
+ *{margin:0; padding:0; box-sizing:border-box; font-family:'Plus Jakarta Sans', 'Segoe UI', Roboto, sans-serif;}
+ body{background:var(--abu-muda); padding-bottom:110px; padding-top:70px; color:var(--hitam); line-height:1.5;}
+
+ /* HEADER MODERN */
+ header{position:fixed; top:0; left:0; width:100%; background:var(--putih); box-shadow:0 1px 3px rgba(37,99,235,0.1); z-index:999;}
+ .h-inner{max-width:720px; margin:0 auto; padding:16px 20px; display:flex; justify-content:space-between; align-items:center;}
+ .logo{display:flex; align-items:center; gap:10px;}
+ .logo-icon{width:40px; height:40px; background:linear-gradient(135deg, var(--biru-utama), var(--biru-gelap)); border-radius:12px; display:flex; align-items:center; justify-content:center; color:white; font-weight:800; font-size:1.1rem;}
+ .logo-teks{font-size:1.15rem; font-weight:700; color:var(--hitam);}
+ .h-kontak{font-size:0.85rem; color:var(--abu-tua); font-weight:500;}
+
+ /* BAGIAN INFO TOKO */
+ .container{max-width:720px; margin:0 auto; padding:0 20px;}
+ .kartu-info{background:var(--putih); border-radius:16px; padding:20px; margin-bottom:20px; box-shadow:0 2px 8px rgba(0,0,0,0.04); border:1px solid var(--garis);}
+ .nama-toko{font-size:1.4rem; font-weight:800; margin-bottom:10px; color:var(--hitam);}
+ .baris-info{display:flex; align-items:flex-start; gap:10px; margin-bottom:8px; font-size:0.9rem; color:var(--abu-tua);}
+ .baris-info.utama{color:var(--biru-utama); font-weight:600;}
+ .baris-info span{margin-top:2px;}
+
+ /* CARA PESAN */
+ .cara-pesan{background:var(--biru-terang); border-radius:12px; padding:16px; margin-top:16px;}
+ .cara-pesan h4{color:var(--biru-gelap); margin-bottom:10px; font-size:1rem; font-weight:700; display:flex; align-items:center; gap:6px;}
+ .cara-pesan ol{padding-left:20px;}
+ .cara-pesan li{margin:6px 0; font-size:0.85rem; color:var(--hitam);}
+
+ /* JUDUL MENU */
+ .judul-bagian{font-size:1.2rem; font-weight:700; margin-bottom:14px; display:flex; align-items:center; gap:8px; color:var(--hitam);}
+ .garis-pendek{width:4px; height:20px; background:var(--biru-utama); border-radius:2px;}
+
+ /* KARTU MENU AESTETIK */
+ .grid-menu{display:grid; gap:12px; margin-bottom:20px;}
+ .item-menu{background:var(--putih); border-radius:14px; padding:16px; display:flex; justify-content:space-between; align-items:center; border:1px solid var(--garis); transition:all 0.3s ease; box-shadow:0 2px 4px rgba(0,0,0,0.02);}
+ .item-menu:hover{transform:translateY(-2px); box-shadow:0 8px 16px rgba(37,99,235,0.08); border-color:var(--biru-utama);}
+ .info-menu{flex:1; padding-right:12px;}
+ .nama-menu{font-weight:700; font-size:1rem; margin-bottom:2px; color:var(--hitam);}
+ .deskripsi-menu{font-size:0.8rem; color:var(--abu-tua); margin-bottom:4px;}
+ .harga-menu{font-weight:800; font-size:1.1rem; color:var(--biru-utama);}
+
+ /* TOMBOL JUMLAH */
+ .grup-jumlah{display:flex; align-items:center; gap:12px;}
+ .tombol{width:36px; height:36px; border-radius:50%; border:none; font-size:1.2rem; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all 0.2s ease;}
+ .tombol.kurang{background:var(--abu-muda); color:var(--abu-tua);}
+ .tombol.tambah{background:var(--biru-utama); color:white; box-shadow:0 4px 12px rgba(37,99,235,0.25);}
+ .tombol:hover{transform:scale(1.08);}
+ .angka-jumlah{min-width:22px; text-align:center; font-weight:700; font-size:1rem; color:var(--hitam);}
+
+ /* KERANJANG BAWAH */
+ .bar-keranjang{position:fixed; bottom:20px; left:50%; transform:translateX(-50%); width:calc(100% - 40px); max-width:680px; background:var(--putih); border-radius:16px; padding:14px 20px; display:flex; justify-content:space-between; align-items:center; box-shadow:0 8px 24px rgba(0,0,0,0.12); z-index:997; border:1px solid var(--garis);}
+ .bagian-total{display:flex; flex-direction:column;}
+ .label-total{font-size:0.8rem; color:var(--abu-tua);}
+ .nilai-total{font-weight:800; font-size:1.2rem; color:var(--biru-utama);}
+ .btn-pesan{background:linear-gradient(135deg, var(--biru-utama), var(--biru-gelap)); color:white; border:none; padding:12px 24px; border-radius:12px; font-weight:700; font-size:0.95rem; cursor:pointer; transition:all 0.3s ease; box-shadow:0 4px 12px rgba(37,99,235,0.3);}
+ .btn-pesan:disabled{opacity:0.5; cursor:not-allowed; transform:none; box-shadow:none;}
+ .btn-pesan:hover:not(:disabled){transform:translateY(-2px); box-shadow:0 6px 16px rgba(37,99,235,0.35);}
+
+ /* MODAL */
+ .overlay{display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); backdrop-filter:blur(4px); z-index:9999; align-items:flex-end; justify-content:center;}
+ .modal{width:100%; max-width:720px; background:var(--putih); border-radius:20px 20px 0 0; padding:24px; max-height:90vh; overflow-y:auto;}
+ .header-modal{display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;}
+ .header-modal h3{font-size:1.25rem; font-weight:800; color:var(--hitam);}
+ .tutup-modal{width:36px; height:36px; border-radius:50%; border:none; background:var(--abu-muda); font-size:1.2rem; cursor:pointer; color:var(--abu-tua); transition:0.2s;}
+ .tutup-modal:hover{background:var(--garis); color:var(--hitam);}
+
+ .daftar-item{margin-bottom:20px;}
+ .item-ringkas{display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--garis); font-size:0.9rem;}
+ .total-akhir{display:flex; justify-content:space-between; font-weight:800; font-size:1.2rem; padding-top:16px; margin-top:8px; border-top:2px solid var(--biru-utama); color:var(--biru-utama);}
+
+ .judul-pilih{font-size:1rem; font-weight:700; margin:20px 0 10px;}
+ .daftar-bayar{display:flex; flex-direction:column; gap:10px; margin-bottom:16px;}
+ .opsi-bayar{padding:14px; border:1px solid var(--garis); border-radius:12px; cursor:pointer; transition:0.2s; display:flex; align-items:center; gap:10px; font-size:0.9rem;}
+ .opsi-bayar.aktif{border-color:var(--biru-utama); background:var(--biru-terang); color:var(--biru-gelap); font-weight:600;}
+
+ .label-catatan{font-size:0.9rem; font-weight:600; display:block; margin-bottom:6px;}
+ .input-catatan{width:100%; padding:12px; border:1px solid var(--garis); border-radius:12px; font-family:inherit; font-size:0.9rem; resize:none; height:80px; margin-bottom:16px;}
+
+ .btn-kirim{width:100%; background:linear-gradient(135deg, var(--biru-utama), var(--biru-gelap)); color:white; border:none; padding:14px; border-radius:12px; font-weight:700; font-size:1rem; cursor:pointer; transition:0.3s; box-shadow:0 4px 12px rgba(37,99,235,0.3);}
+ .btn-kirim:hover{transform:translateY(-2px); box-shadow:0 6px 16px rgba(37,99,235,0.35);}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="h-inner">
+ <div class="logo">
+ <div class="logo-icon">🍡</div>
+ <div class="logo-teks">Doni Nyam Nyam</div>
+ </div>
+ <div class="h-kontak">📞 0856-4678-0051</div>
+ </div>
+</header>
+
+<div class="container">
+ <div class="kartu-info">
+ <div class="nama-toko">Doni Nyam Nyam</div>
+ <div class="baris-info">📍 Samping Masjid Al-Hikmah, Jurang, Gebog, Kudus, Jawa Tengah</div>
+ <div class="baris-info utama">📞 0856-4678-0051</div>
+
+ <div class="cara-pesan">
+ <h4>📝 Cara Pesan Mudah</h4>
+ <ol>
+ <li>Tambah menu yang kamu suka dengan tombol +</li>
+ <li>Klik tombol "Pesan Sekarang" di bawah</li>
+ <li>Pilih cara pembayaran yang diinginkan</li>
+ <li>Tulis catatan jika ada permintaan khusus</li>
+ <li>Kirim pesanan ke WhatsApp & tunggu konfirmasi</li>
+ <li>Datang ke tempat untuk ambil pesananmu!</li>
+ </ol>
+ </div>
+ </div>
+
+ <div class="judul-bagian">
+ <span class="garis-pendek"></span>
+ Daftar Menu Kami
+ </div>
+
+ <div class="grid-menu">
+ <div class="item-menu" data-nama="Doni Coklat" data-harga="3000">
+ <div class="info-menu">
+ <div class="nama-menu">Doni Coklat</div>
+ <div class="deskripsi-menu">Isi coklat lumer | Per porsi isi 4 pcs</div>
+ <div class="harga-menu">Rp 3.000</div>
+ </div>
+ <div class="grup-jumlah">
+ <button class="tombol kurang" onclick="ubahJumlah(this, -1)">−</button>
+ <span class="angka-jumlah">0</span>
+ <button class="tombol tambah" onclick="ubahJumlah(this, 1)">+</button>
+ </div>
+ </div>
+
+ <div class="item-menu" data-nama="Doni Matcha" data-harga="4000">
+ <div class="info-menu">
+ <div class="nama-menu">Doni Matcha</div>
+ <div class="deskripsi-menu">Isi matcha wangi khas | Per porsi isi 4 pcs</div>
+ <div class="harga-menu">Rp 4.000</div>
+ </div>
+ <div class="grup-jumlah">
+ <button class="tombol kurang" onclick="ubahJumlah(this, -1)">−</button>
+ <span class="angka-jumlah">0</span>
+ <button class="tombol tambah" onclick="ubahJumlah(this, 1)">+</button>
+ </div>
+ </div>
+
+ <div class="item-menu" data-nama="Doni Stroberi" data-harga="4000">
+ <div class="info-menu">
+ <div class="nama-menu">Doni Stroberi</div>
+ <div class="deskripsi-menu">Isi stroberi segar manis | Per porsi isi 4 pcs</div>
+ <div class="harga-menu">Rp 4.000</div>
+ </div>
+ <div class="grup-jumlah">
+ <button class="tombol kurang" onclick="ubahJumlah(this, -1)">−</button>
+ <span class="angka-jumlah">0</span>
+ <button class="tombol tambah" onclick="ubahJumlah(this, 1)">+</button>
+ </div>
+ </div>
+ </div>
+</div>
+
+<!-- BAR KERANJANG -->
+<div class="bar-keranjang">
+ <div class="bagian-total">
+ <span class="label-total">Total Pesanan</span>
+ <span class="nilai-total" id="total-harga">Rp 0</span>
+ </div>
+ <button class="btn-pesan" id="btn-pesan" onclick="bukaModal()" disabled>Pesan Sekarang</button>
+</div>
+
+<!-- MODAL PEMBAYARAN -->
+<div class="overlay" id="modal-pesan">
+ <div class="modal">
+ <div class="header-modal">
+ <h3>Rincian Pesanan</h3>
+ <button class="tutup-modal" onclick="tutupModal()">×</button>
+ </div>
+ <div class="daftar-item" id="rincian"></div>
+ <div class="total-akhir" id="total-akhir"></div>
+
+ <div class="judul-pilih">Pilih Metode Pembayaran</div>
+ <div class="daftar-bayar">
+ <div class="opsi-bayar aktif" onclick="pilihBayar(this, 'Tunai saat ambil di tempat')">💵 Tunai saat ambil di tempat</div>
+ <div class="opsi-bayar" onclick="pilihBayar(this, 'Transfer Bank BRI')">🏦 Transfer Bank BRI</div>
+ <div class="opsi-bayar" onclick="pilihBayar(this, 'QRIS')">📱 QRIS</div>
+ </div>
+
+ <label class="label-catatan">Catatan Tambahan</label>
+ <textarea class="input-catatan" id="catatan" placeholder="Contoh: Mau lebih manis, dibungkus terpisah, dll..."></textarea>
+
+ <button class="btn-kirim" onclick="kirimKeWA()">Kirim Pesanan ke WhatsApp</button>
+ </div>
+</div>
+
+<script>
+let keranjang = [];
+let metodeBayar = 'Tunai saat ambil di tempat';
+
+function ubahJumlah(btn, selisih){
+ const kartu = btn.closest('.item-menu');
+ const nama = kartu.dataset.nama;
+ const harga = parseInt(kartu.dataset.harga);
+ const elJumlah = kartu.querySelector('.angka-jumlah');
+ let jumlah = parseInt(elJumlah.textContent);
+
+ jumlah = Math.max(0, jumlah + selisih);
+ elJumlah.textContent = jumlah;
+
+ const idx = keranjang.findIndex(i => i.nama === nama);
+ if(jumlah > 0){
+ if(idx >=0) keranjang[idx].jumlah = jumlah;
+ else keranjang.push({nama, harga, jumlah});
+ }else{
+ if(idx >=0) keranjang.splice(idx,1);
+ }
+
+ hitungTotal();
+}
+
+function hitungTotal(){
+ const total = keranjang.reduce((sum, i) => sum + (i.harga * i.jumlah), 0);
+ document.getElementById('total-harga').textContent = `Rp ${total.toLocaleString('id-ID')}`;
+ document.getElementById('btn-pesan').disabled = keranjang.length === 0;
+ return total;
+}
+
+function bukaModal(){
+ if(keranjang.length ===0) return;
+ const elRinci = document.getElementById('rincian');
+ elRinci.innerHTML = '';
+
+ keranjang.forEach(i => {
+ elRinci.innerHTML += `
+ <div class="item-ringkas">
+ <span>${i.nama} × ${i.jumlah}</span>
+ <span>Rp ${(i.harga * i.jumlah).toLocaleString('id-ID')}</span>
+ `;
+ });
+
+ const total = hitungTotal();
+ document.getElementById('total-akhir').innerHTML = `<span>Total Pembayaran</span><span>Rp ${total.toLocaleString('id-ID')}</span>`;
+ document.getElementById('modal-pesan').style.display = 'flex';
+}
+
+function tutupModal(){
+ document.getElementById('modal-pesan').style.display = 'none';
+}
+
+function pilihBayar(el, teks){
+ document.querySelectorAll('.opsi-bayar').forEach(e => e.classList.remove('aktif'));
+ el.classList.add('aktif');
+ metodeBayar = teks;
+}
+
+function kirimKeWA(){
+ if(keranjang.length ===0) return;
+ let teks = "Halo Kak Doni Nyam Nyam! Saya mau pesan:\n\n";
+ keranjang.forEach(i => {
+ teks += `✅ ${i.nama} × ${i.jumlah} = Rp ${(i.harga*i.jumlah).toLocaleString('id-ID')}\n`;
+ });
+ const total = hitungTotal();
+ teks += `\n💰 Total: Rp ${total.toLocaleString('id-ID')}\n`;
+ teks += `💳 Pembayaran: ${metodeBayar}\n`;
+ const catatan = document.getElementById('catatan').value.trim();
+ if(catatan) teks += `📝 Catatan: ${catatan}\n`;
+ teks += "\nTerima kasih kak, ditunggu konfirmasinya ya!";
+
+ window.open(`https://wa.me/6285646780051?text=${encodeURIComponent(teks)}`, '_blank');
+ tutupModal();
+}
+</script>
+</body>
+</html>
